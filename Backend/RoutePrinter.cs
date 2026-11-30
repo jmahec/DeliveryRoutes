@@ -1,4 +1,5 @@
 using System.Text;
+using System.Globalization;
 
 namespace Backend;
 
@@ -50,7 +51,7 @@ public static class RoutePrinter
 
         text.AppendLine();
         text.AppendLine("Todos los paquetes fueron recogidos y entregados.");
-        text.AppendLine($"Recorrido total: {total / 1000.0:0.00} km");
+        text.AppendLine(string.Format(CultureInfo.InvariantCulture, "Recorrido total: {0:0.00} km", total / 1000.0));
         return text.ToString();
     }
 
